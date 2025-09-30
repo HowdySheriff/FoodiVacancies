@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { MobileNav } from "@/components/MobileNav";
 import { DesktopSidebar } from "@/components/DesktopSidebar";
 import { AppHeader } from "@/components/AppHeader";
+import { CustomerServiceChat } from "@/components/CustomerServiceChat";
 import Dashboard from "@/pages/Dashboard";
 import Schedule from "@/pages/Schedule";
 import Appointments from "@/pages/Appointments";
@@ -45,6 +46,7 @@ function App() {
               <MobileNav />
             </div>
           </div>
+          <CustomerServiceChat />
           <Toaster />
         </TooltipProvider>
       </ThemeProvider>
