@@ -1,4 +1,4 @@
-import { Calendar, Home, MessageSquare, LayoutDashboard, ExternalLink } from "lucide-react";
+import { Calendar, Home, MessageSquare, LayoutDashboard, ExternalLink, Users } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -48,6 +48,17 @@ export function DesktopSidebar() {
 
       <div className="px-4 pb-4 space-y-2">
         <Separator />
+        <Button
+          variant="ghost"
+          className="w-full justify-start"
+          asChild
+          data-testid="link-sidebar-volunteers"
+        >
+          <a href="https://www.doit.life/fareshare" target="_blank" rel="noopener noreferrer">
+            <Users className="mr-3 h-5 w-5" />
+            Find Volunteers
+          </a>
+        </Button>
         <Button
           variant="ghost"
           className="w-full justify-start"
