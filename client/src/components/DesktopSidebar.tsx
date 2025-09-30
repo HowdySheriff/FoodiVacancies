@@ -15,7 +15,7 @@ export function DesktopSidebar() {
   return (
     <aside className="hidden md:flex md:flex-col w-64 bg-sidebar border-r" data-testid="sidebar-desktop">
       <div className="p-6">
-        <h2 className="text-xl font-bold" data-testid="text-sidebar-title">Foodiverse</h2>
+        <h2 className="text-xl font-bold" data-testid="text-sidebar-title">FareShare Go</h2>
         <p className="text-sm text-muted-foreground">Collection Management</p>
       </div>
       
