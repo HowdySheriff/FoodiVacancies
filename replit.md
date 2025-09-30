@@ -77,13 +77,32 @@ The application currently uses in-memory storage for development. The database s
 
 ### Authentication & Authorization
 
-**Planned Approach**
-- User authentication system scaffolded with users table
-- Session management prepared (connect-pg-simple for PostgreSQL sessions)
-- Password storage structure in place (requires hashing implementation)
+**Foodiverse OAuth Integration**
+- **Provider**: Foodiverse API (QA environment: `https://api-qa.foodiverse.net`)
+- **Authentication Method**: Bearer Token (email/password login)
+- **Token Lifetime**: 15 minutes (900 seconds)
+- **Custom Header**: `AuthorizationToken: Bearer {token}`
 
-**Current State**
-Authentication infrastructure is prepared but not yet implemented. The schema includes user credentials, but login/logout flows, session management, and password hashing need to be added.
+**Implementation**
+- Backend authentication routes (`/api/auth/login`, `/api/auth/logout`, `/api/auth/me`)
+- Express session management with MemoryStore
+- Session stores Foodiverse access token and user data
+- Secure session cookies (httpOnly, sameSite, 15-minute lifetime)
+- PII protection in logging (auth routes excluded from response logging)
+
+**Frontend Authentication**
+- `AuthContext` provider manages authentication state globally
+- `ProtectedRoute` component wraps protected routes
+- Automatic redirect to `/login` for unauthenticated users
+- Login page with email/password form
+- User avatar with initials displayed in header
+- Logout functionality integrated in user menu
+
+**Security Features**
+- Session-based authentication with secure cookie settings
+- Auth route responses excluded from logging to protect PII
+- Proper error handling and user feedback via toast notifications
+- Credentials included in all authenticated requests
 
 ### State Management
 
