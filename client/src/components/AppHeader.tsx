@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Moon, Sun, Menu } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,10 +18,15 @@ interface AppHeaderProps {
 
 export function AppHeader({ onMenuClick, showMenuButton = true }: AppHeaderProps) {
   const { theme, toggleTheme } = useTheme();
+  const { user, logout } = useAuth();
 
-  const handleLogout = () => {
-    console.log("Logout clicked");
-    // TODO: Implement actual logout
+  const handleLogout = async () => {
+    await logout();
+  };
+
+  const getUserInitials = () => {
+    if (!user) return "U";
+    return `${user.first_name[0]}${user.surname[0]}`.toUpperCase();
   };
 
   return (
@@ -64,11 +70,17 @@ export function AppHeader({ onMenuClick, showMenuButton = true }: AppHeaderProps
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="rounded-full" data-testid="button-user-menu">
                 <Avatar className="h-8 w-8">
-                  <AvatarFallback>JD</AvatarFallback>
+                  <AvatarFallback>{getUserInitials()}</AvatarFallback>
                 </Avatar>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
+              {user && (
+                <div className="px-2 py-1.5 text-sm">
+                  <p className="font-medium">{user.first_name} {user.surname}</p>
+                  <p className="text-xs text-muted-foreground">{user.email}</p>
+                </div>
+              )}
               <DropdownMenuItem onClick={handleLogout} data-testid="button-logout">
                 Logout
               </DropdownMenuItem>
