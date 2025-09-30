@@ -1,6 +1,7 @@
 import { Calendar, Home, MessageSquare, LayoutDashboard } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import logoPath from "@assets/Screenshot_20250930_204257_Google_1759261419300.jpg";
 
 const navItems = [
   { path: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -15,7 +16,12 @@ export function DesktopSidebar() {
   return (
     <aside className="hidden md:flex md:flex-col w-64 bg-sidebar border-r" data-testid="sidebar-desktop">
       <div className="p-6">
-        <h2 className="text-xl font-bold" data-testid="text-sidebar-title">FareShare Go</h2>
+        <img 
+          src={logoPath} 
+          alt="FareShare - fighting hunger, tackling food waste" 
+          className="h-12 mb-2"
+          data-testid="img-sidebar-logo"
+        />
         <p className="text-sm text-muted-foreground">Surplus Food Collections</p>
       </div>
       

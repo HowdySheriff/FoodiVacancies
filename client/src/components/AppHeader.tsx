@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import logoPath from "@assets/Screenshot_20250930_204257_Google_1759261419300.jpg";
 
 interface AppHeaderProps {
   onMenuClick?: () => void;
@@ -37,7 +38,12 @@ export function AppHeader({ onMenuClick, showMenuButton = true }: AppHeaderProps
               <Menu className="h-5 w-5" />
             </Button>
           )}
-          <h1 className="text-lg font-semibold" data-testid="text-app-title">FareShare Go</h1>
+          <img 
+            src={logoPath} 
+            alt="FareShare - fighting hunger, tackling food waste" 
+            className="h-10 md:h-12"
+            data-testid="img-logo"
+          />
         </div>
         
         <div className="flex items-center gap-2">
