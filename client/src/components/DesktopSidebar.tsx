@@ -1,6 +1,7 @@
-import { Calendar, Home, MessageSquare, LayoutDashboard } from "lucide-react";
+import { Calendar, Home, MessageSquare, LayoutDashboard, ExternalLink } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import logoPath from "@assets/Screenshot_20250930_204257_Google_1759261419300.jpg";
 
 const navItems = [
@@ -44,6 +45,21 @@ export function DesktopSidebar() {
           );
         })}
       </nav>
+
+      <div className="px-4 pb-4 space-y-2">
+        <Separator />
+        <Button
+          variant="ghost"
+          className="w-full justify-start"
+          asChild
+          data-testid="link-sidebar-foodiverse"
+        >
+          <a href="https://qa.foodiverse.net" target="_blank" rel="noopener noreferrer">
+            <ExternalLink className="mr-3 h-5 w-5" />
+            Open Foodiverse
+          </a>
+        </Button>
+      </div>
     </aside>
   );
 }
