@@ -3,7 +3,7 @@ import { ScheduleTable } from "../ScheduleTable";
 export default function ScheduleTableExample() {
   return (
     <div className="p-8">
-      <ScheduleTable />
+      <ScheduleTable region="" localAuthority="" />
     </div>
   );
 }
