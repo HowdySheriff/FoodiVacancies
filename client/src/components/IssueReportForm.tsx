@@ -14,7 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 const issueSchema = z.object({
   category: z.string().min(1, "Please select a category"),
   description: z.string().min(10, "Please provide at least 10 characters"),
-  location: z.string().min(1, "Please enter your location"),
+  location: z.string().min(1, "Please enter the organisation name"),
   urgency: z.enum(["low", "medium", "high"]),
 });
 
@@ -112,10 +112,10 @@ export function IssueReportForm() {
               name="location"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Location</FormLabel>
+                  <FormLabel>Organisation Name</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="Enter your address"
+                      placeholder="Enter organisation name"
                       {...field}
                       data-testid="input-issue-location"
                     />
