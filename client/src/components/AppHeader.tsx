@@ -1,11 +1,12 @@
 import { Button } from "@/components/ui/button";
-import { Moon, Sun, Menu } from "lucide-react";
+import { Moon, Sun, Menu, ExternalLink } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -81,6 +82,19 @@ export function AppHeader({ onMenuClick, showMenuButton = true }: AppHeaderProps
                   <p className="text-xs text-muted-foreground">{user.email}</p>
                 </div>
               )}
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild data-testid="button-foodiverse-account">
+                <a 
+                  href="https://qa.foodiverse.net" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  <span>Open Foodiverse Account</span>
+                </a>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
               <DropdownMenuItem onClick={handleLogout} data-testid="button-logout">
                 Logout
               </DropdownMenuItem>
