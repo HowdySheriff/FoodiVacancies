@@ -23,6 +23,8 @@ type IssueFormData = z.infer<typeof issueSchema>;
 // TODO: Remove mock data
 const mockCategories = [
   "Missed Collection",
+  "No Food on Arrival",
+  "Collected by Someone Else",
   "Incorrect Items",
   "Food Quality Issue",
   "Schedule Conflict",
