@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 
 const navItems = [
   { path: "/", label: "Dashboard", icon: LayoutDashboard },
-  { path: "/schedule", label: "Schedule", icon: Calendar },
+  { path: "/schedule", label: "Available Collections", icon: Calendar },
   { path: "/appointments", label: "Appointments", icon: Home },
   { path: "/report", label: "Report", icon: MessageSquare },
 ];
@@ -22,7 +22,7 @@ export function MobileNav() {
             <Link
               key={item.path}
               href={item.path}
-              data-testid={`link-nav-${item.label.toLowerCase()}`}
+              data-testid={`link-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
             >
               <button
                 className={`flex flex-col items-center justify-center w-16 h-16 space-y-1 hover-elevate ${

@@ -5,7 +5,7 @@ import logoPath from "@assets/Screenshot_20250930_204257_Google_1759261419300.jp
 
 const navItems = [
   { path: "/", label: "Dashboard", icon: LayoutDashboard },
-  { path: "/schedule", label: "Schedule", icon: Calendar },
+  { path: "/schedule", label: "Available Collections", icon: Calendar },
   { path: "/appointments", label: "Appointments", icon: Home },
   { path: "/report", label: "Report Issue", icon: MessageSquare },
 ];
