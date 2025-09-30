@@ -39,7 +39,7 @@ export function ScheduleTable({ region, localAuthority }: ScheduleTableProps) {
   return (
     <Card data-testid="card-schedule-table">
       <CardHeader>
-        <CardTitle>Upcoming Surplus Food Collections</CardTitle>
+        <CardTitle>Available Primary Collections</CardTitle>
       </CardHeader>
       <CardContent>
         {filteredData.length === 0 ? (
