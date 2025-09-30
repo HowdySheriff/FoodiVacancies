@@ -12,7 +12,7 @@ const mockRecentIssues = [
   },
   {
     id: "2",
-    category: "Damaged Bin",
+    category: "Access Problem",
     date: "Sep 25, 2025",
     status: "Resolved",
   },

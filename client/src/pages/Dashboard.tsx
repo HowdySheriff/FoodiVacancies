@@ -8,7 +8,7 @@ export default function Dashboard() {
     <div className="space-y-6" data-testid="page-dashboard">
       <div>
         <h2 className="text-2xl md:text-3xl font-bold">Dashboard</h2>
-        <p className="text-muted-foreground">Overview of your collection schedule and activities</p>
+        <p className="text-muted-foreground">Overview of your surplus food collection schedule</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

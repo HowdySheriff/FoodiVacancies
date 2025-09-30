@@ -11,18 +11,19 @@ interface ScheduleItem {
 
 // TODO: Remove mock data
 const mockScheduleData: ScheduleItem[] = [
-  { id: "1", date: "Oct 5, 2025", time: "08:00 AM", type: "General Waste", status: "available" },
-  { id: "2", date: "Oct 12, 2025", time: "08:00 AM", type: "Recycling", status: "limited" },
-  { id: "3", date: "Oct 19, 2025", time: "08:00 AM", type: "Green Waste", status: "available" },
-  { id: "4", date: "Oct 26, 2025", time: "08:00 AM", type: "General Waste", status: "booked" },
-  { id: "5", date: "Nov 2, 2025", time: "08:00 AM", type: "Recycling", status: "available" },
+  { id: "1", date: "Oct 5, 2025", time: "06:00 PM", type: "Tesco", status: "available" },
+  { id: "2", date: "Oct 6, 2025", time: "09:00 PM", type: "Nandos", status: "limited" },
+  { id: "3", date: "Oct 7, 2025", time: "07:30 PM", type: "Waitrose", status: "available" },
+  { id: "4", date: "Oct 8, 2025", time: "08:00 PM", type: "KFC", status: "booked" },
+  { id: "5", date: "Oct 9, 2025", time: "06:30 PM", type: "Asda", status: "available" },
+  { id: "6", date: "Oct 10, 2025", time: "05:00 PM", type: "Booker", status: "limited" },
 ];
 
 export function ScheduleTable() {
   return (
     <Card data-testid="card-schedule-table">
       <CardHeader>
-        <CardTitle>Upcoming Collections</CardTitle>
+        <CardTitle>Upcoming Surplus Food Collections</CardTitle>
       </CardHeader>
       <CardContent>
         {/* Mobile: Card layout */}
@@ -52,7 +53,7 @@ export function ScheduleTable() {
               <tr className="border-b">
                 <th className="text-left py-3 px-4 font-medium text-sm">Date</th>
                 <th className="text-left py-3 px-4 font-medium text-sm">Time</th>
-                <th className="text-left py-3 px-4 font-medium text-sm">Collection Type</th>
+                <th className="text-left py-3 px-4 font-medium text-sm">Retailer</th>
                 <th className="text-left py-3 px-4 font-medium text-sm">Status</th>
               </tr>
             </thead>

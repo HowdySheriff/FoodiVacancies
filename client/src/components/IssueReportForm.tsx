@@ -23,9 +23,10 @@ type IssueFormData = z.infer<typeof issueSchema>;
 // TODO: Remove mock data
 const mockCategories = [
   "Missed Collection",
-  "Damaged Bin",
-  "Incorrect Schedule",
-  "Contamination",
+  "Incorrect Items",
+  "Food Quality Issue",
+  "Schedule Conflict",
+  "Access Problem",
   "Other",
 ];
 
@@ -55,7 +56,7 @@ export function IssueReportForm() {
     <Card data-testid="card-issue-form">
       <CardHeader>
         <CardTitle>Report Collection Issue</CardTitle>
-        <CardDescription>Let us know about any problems with your collection</CardDescription>
+        <CardDescription>Let us know about any problems with your surplus food collection</CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>

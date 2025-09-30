@@ -7,7 +7,7 @@ interface PowerBIEmbedProps {
   title?: string;
 }
 
-export function PowerBIEmbed({ reportUrl, title = "Collection Schedule Vacancies" }: PowerBIEmbedProps) {
+export function PowerBIEmbed({ reportUrl, title = "Available Collection Slots by Retailer" }: PowerBIEmbedProps) {
   const [isLoading, setIsLoading] = useState(true);
 
   // TODO: Remove mock functionality - replace with actual Power BI embed URL
