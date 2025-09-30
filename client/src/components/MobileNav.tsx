@@ -1,10 +1,11 @@
-import { Calendar, Home, MessageSquare, LayoutDashboard } from "lucide-react";
+import { Calendar, Home, MessageSquare, LayoutDashboard, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "wouter";
 
 const navItems = [
   { path: "/", label: "Dashboard", icon: LayoutDashboard },
-  { path: "/schedule", label: "Available Collections", icon: Calendar },
+  { path: "/schedule", label: "Collections", icon: Calendar },
   { path: "/appointments", label: "Appointments", icon: Home },
+  { path: "/food-safety", label: "Safety", icon: ShieldCheck },
   { path: "/report", label: "Report", icon: MessageSquare },
 ];
 

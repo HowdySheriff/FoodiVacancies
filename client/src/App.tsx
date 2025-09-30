@@ -13,6 +13,7 @@ import { CustomerServiceChat } from "@/components/CustomerServiceChat";
 import Dashboard from "@/pages/Dashboard";
 import Schedule from "@/pages/Schedule";
 import Appointments from "@/pages/Appointments";
+import FoodSafety from "@/pages/FoodSafety";
 import ReportIssue from "@/pages/ReportIssue";
 import Login from "@/pages/Login";
 import NotFound from "@/pages/not-found";
@@ -52,6 +53,7 @@ function App() {
                       <Route path="/" component={Dashboard} />
                       <Route path="/schedule" component={Schedule} />
                       <Route path="/appointments" component={Appointments} />
+                      <Route path="/food-safety" component={FoodSafety} />
                       <Route path="/report" component={ReportIssue} />
                       <Route component={NotFound} />
                     </Switch>
