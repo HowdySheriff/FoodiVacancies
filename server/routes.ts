@@ -1,6 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { insertCollectionSchema } from "@shared/schema";
+import { z } from "zod";
 
 const FOODIVERSE_API_URL = "https://api-qa.foodiverse.net";
 
@@ -86,6 +88,85 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     }
     return res.json({ authenticated: false });
+  });
+
+  // Collections bulk upload endpoint (requires API key)
+  app.post("/api/collections/bulk", async (req, res) => {
+    try {
+      const apiKey = req.headers.authorization?.replace("Bearer ", "");
+      const expectedApiKey = process.env.COLLECTIONS_API_KEY;
+
+      if (!expectedApiKey) {
+        console.error("COLLECTIONS_API_KEY not configured");
+        return res.status(500).json({ message: "API key not configured on server" });
+      }
+
+      if (!apiKey || apiKey !== expectedApiKey) {
+        return res.status(401).json({ message: "Unauthorized - invalid API key" });
+      }
+
+      const bulkSchema = z.array(insertCollectionSchema);
+      const validationResult = bulkSchema.safeParse(req.body);
+
+      if (!validationResult.success) {
+        return res.status(400).json({
+          message: "Invalid collection data",
+          errors: validationResult.error.errors,
+        });
+      }
+
+      const collections = await storage.replaceCollections(validationResult.data);
+      
+      return res.json({
+        success: true,
+        count: collections.length,
+        message: `Successfully uploaded ${collections.length} collections`,
+      });
+    } catch (error) {
+      console.error("Bulk upload error:", error);
+      return res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Get collections with optional filters
+  app.get("/api/collections", async (req, res) => {
+    try {
+      const { region, localAuthority, status } = req.query;
+
+      const filters: {
+        region?: string;
+        localAuthority?: string;
+        status?: string;
+      } = {};
+
+      if (region && typeof region === "string") {
+        const value = region.trim();
+        if (value && value.toLowerCase() !== "all") {
+          filters.region = value;
+        }
+      }
+
+      if (localAuthority && typeof localAuthority === "string") {
+        const value = localAuthority.trim();
+        if (value && value.toLowerCase() !== "all") {
+          filters.localAuthority = value;
+        }
+      }
+
+      if (status && typeof status === "string") {
+        const value = status.trim();
+        if (value && value.toLowerCase() !== "all") {
+          filters.status = value;
+        }
+      }
+
+      const collections = await storage.listCollections(filters);
+      
+      return res.json(collections);
+    } catch (error) {
+      console.error("List collections error:", error);
+      return res.status(500).json({ message: "Internal server error" });
+    }
   });
 
   const httpServer = createServer(app);
